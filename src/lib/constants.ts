@@ -10,46 +10,8 @@ export const PAGE_TWIPS = {
   a4: { width: 11906, height: 16838 },
 } as const;
 
-// Margins in pixels at 96 DPI (0.5 inch = 48px)
-export const PAGE_MARGINS_PX = 48;
-
 // Margins in TWIPs (0.5 inch = 720 TWIPs)
 export const PAGE_MARGINS_TWIPS = 720;
-
-// Font size ranges for auto-adjustment (in pt)
-export const FONT_SIZES = {
-  name: { min: 18, max: 22, default: 22 },
-  headline: { min: 10, max: 12, default: 11 },
-  sectionHeader: { min: 9, max: 11, default: 10.5 },
-  body: { min: 9, max: 10.5, default: 10 },
-  contact: { min: 8, max: 9.5, default: 9 },
-} as const;
-
-// Line height ranges
-export const LINE_HEIGHTS = {
-  min: 1.15,
-  max: 1.35,
-  default: 1.3,
-} as const;
-
-// Section spacing ranges (in px)
-export const SECTION_SPACING = {
-  min: 4,
-  max: 12,
-  default: 10,
-} as const;
-
-// Design tokens
-export const COLORS = {
-  background: '#FAFAF9',
-  ink: '#1C1C1A',
-  warmGray: '#6B6B63',
-  accent: '#33415C',
-  divider: '#E4E4DF',
-  error: '#B91C1C',
-  success: '#15803D',
-  white: '#FFFFFF',
-} as const;
 
 // Default skill categories
 export const DEFAULT_SKILL_CATEGORIES = [

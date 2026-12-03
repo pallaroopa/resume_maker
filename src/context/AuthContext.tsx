@@ -128,7 +128,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(mapped);
       try {
         localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mapped));
-      } catch (e) {}
+      } catch {}
       syncResumePersonal(mapped);
       logActivityClient(mapped.id, mapped.email, 'USER_LOGIN');
       return { user: mapped, isNewUser };
@@ -156,7 +156,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(mapped);
           try {
             localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mapped));
-          } catch(e) {}
+          } catch {}
           syncResumePersonal(mapped);
           logActivityClient(mapped.id, mapped.email, 'USER_LOGIN', { isSignUp: true });
           return { user: mapped, isNewUser: true };
@@ -166,7 +166,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(mapped);
           try {
             localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(mapped));
-          } catch(e) {}
+          } catch {}
           syncResumePersonal(mapped);
           logActivityClient(mapped.id, mapped.email, 'USER_LOGIN', { isSignUp: false });
           return { user: mapped, isNewUser: false };

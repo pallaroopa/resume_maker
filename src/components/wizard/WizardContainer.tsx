@@ -23,12 +23,11 @@ const STEP_COMPONENTS = [
 ];
 
 export default function WizardContainer() {
-  const { state, currentStep, nextStep, prevStep, markStepCompleted } = useResume();
+  const { state, currentStep, nextStep, prevStep } = useResume();
 
   const StepComponent = STEP_COMPONENTS[currentStep - 1];
 
   const handleNext = () => {
-    markStepCompleted(currentStep as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8);
     nextStep();
   };
 

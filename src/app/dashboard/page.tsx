@@ -59,7 +59,7 @@ export default function DashboardPage() {
               updatedAt: data.updatedAt || new Date().toISOString(),
             });
           }
-        } catch(e) {}
+        } catch {}
         
         fetchedResumes.sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
         setResumes(fetchedResumes);

@@ -100,12 +100,6 @@ export interface GitHubRepo {
   html_url: string;
 }
 
-// For one-page enforcement
-export interface FitCheckResult {
-  fits: boolean;
-  suggestions: string[];
-}
-
 export type WizardStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 export const STEP_LABELS: Record<WizardStep, string> = {

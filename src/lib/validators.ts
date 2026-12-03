@@ -1,13 +1,6 @@
-export interface ValidationResult {
+interface ValidationResult {
   valid: boolean;
   message?: string;
-}
-
-export function validateRequired(value: string, fieldName: string = 'This field'): ValidationResult {
-  if (!value || value.trim().length === 0) {
-    return { valid: false, message: `${fieldName} is required` };
-  }
-  return { valid: true };
 }
 
 export function validateEmail(email: string): ValidationResult {
@@ -46,35 +39,4 @@ export function validateURL(url: string, fieldName: string = 'URL'): ValidationR
   } catch {
     return { valid: false, message: `Please enter a valid ${fieldName}` };
   }
-}
-
-export function validateYear(year: string, fieldName: string = 'Year'): ValidationResult {
-  if (!year || year.trim().length === 0) {
-    return { valid: false, message: `${fieldName} is required` };
-  }
-  if (year.toLowerCase() === 'present') {
-    return { valid: true };
-  }
-  const yearNum = parseInt(year, 10);
-  if (isNaN(yearNum) || yearNum < 1950 || yearNum > 2040) {
-    return { valid: false, message: `${fieldName} must be between 1950 and 2040` };
-  }
-  return { valid: true };
-}
-
-export function validateGrade(value: string, type: 'cgpa' | 'percentage'): ValidationResult {
-  if (!value || value.trim().length === 0) {
-    return { valid: true }; // Grade can be optional
-  }
-  const num = parseFloat(value);
-  if (isNaN(num)) {
-    return { valid: false, message: 'Please enter a valid number' };
-  }
-  if (type === 'cgpa' && (num < 0 || num > 10)) {
-    return { valid: false, message: 'CGPA must be between 0 and 10' };
-  }
-  if (type === 'percentage' && (num < 0 || num > 100)) {
-    return { valid: false, message: 'Percentage must be between 0 and 100' };
-  }
-  return { valid: true };
 }

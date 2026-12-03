@@ -12,7 +12,7 @@ interface RichTextInputProps {
   className?: string;
 }
 
-export function RichTextInput({ value, onChange, placeholder, className = '' }: RichTextInputProps) {
+export function RichTextInput({ value, onChange, className = '' }: RichTextInputProps) {
   // Fix cursor jumping by not depending strictly on `value` for the editor state
   // Only update editor content when parent changes the value AND we don't have focus
   const [isFocused, setIsFocused] = useState(false);

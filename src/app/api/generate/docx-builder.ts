@@ -13,7 +13,7 @@ import {
   VerticalAlign,
 } from 'docx';
 
-import type { ResumeData, ResumeTemplate } from '@/types/resume';
+import type { ResumeData } from '@/types/resume';
 import { PAGE_TWIPS, PAGE_MARGINS_TWIPS } from '@/lib/constants';
 
 /* ------------------------------------------------------------------ */

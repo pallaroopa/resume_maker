@@ -208,11 +208,6 @@ interface ResumeContextType {
   prevStep: () => void;
   /** Computed set — a step is in this set only when its data passes validation */
   completedSteps: Set<number>;
-  /**
-   * @deprecated No longer needed — completion is computed from data.
-   * Kept as a no-op for backward compatibility with existing call sites.
-   */
-  markStepCompleted: (step: WizardStep) => void;
   githubRepos: GitHubRepo[];
   setGithubRepos: (repos: GitHubRepo[]) => void;
   isGithubLoading: boolean;
@@ -252,12 +247,6 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
     return set;
   }, [state]);
 
-  // No-op — kept for backward compatibility with WizardContainer.handleNext()
-  const markStepCompleted = useCallback((step: WizardStep) => {
-    // Completion is now computed from data, so this is intentionally a no-op.
-    void step;
-  }, []);
-
   // Hydrate from Firestore (if user) or localStorage on mount/auth change
   useEffect(() => {
     if (isAuthLoading) return;
@@ -276,7 +265,7 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
             dispatch({ type: 'LOAD_DATA', payload: { ...defaultResumeData, ...parsed.resumeData } });
           }
           if (parsed.currentStep) setCurrentStep(parsed.currentStep);
-        } catch(e) {}
+        } catch {}
       }
       
       // Allow UI to render instantly with cached data
@@ -313,7 +302,7 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
               try {
                 const { deleteDoc } = await import('firebase/firestore');
                 await deleteDoc(legacyRef);
-              } catch (e) {}
+              } catch {}
             }
           } else if (!saved && isMounted) {
             // If nothing in local cache and nothing in cloud, it's a completely fresh resume
@@ -420,7 +409,6 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
     nextStep,
     prevStep,
     completedSteps,
-    markStepCompleted,
     githubRepos,
     setGithubRepos,
     isGithubLoading,
@@ -432,7 +420,6 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
     nextStep,
     prevStep,
     completedSteps,
-    markStepCompleted,
     githubRepos,
     isGithubLoading
   ]);
