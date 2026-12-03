@@ -49,5 +49,21 @@ test.describe('Resume Builder Core Flow', () => {
     await expect(page.locator('input#personal-fullName')).toHaveValue('John Doe', { timeout: 10000 });
     await expect(page.locator('h1', { hasText: 'John Doe' })).toBeVisible();
   });
+
+  test('should jump directly to any section from the top progress bar', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('http://localhost:3000/builder/default');
+
+    const progressNav = page.locator('nav[aria-label="Wizard progress"]');
+    await expect(page.locator('label', { hasText: 'Full Name' })).toBeVisible();
+
+    // Jump straight to Review even before completing prior steps
+    await progressNav.getByRole('button', { name: /Review/i }).click();
+    await expect(page.locator('h2', { hasText: 'Review & Export' })).toBeVisible();
+
+    // Jump straight back to Personal by clicking its top bar option
+    await progressNav.getByRole('button', { name: /Personal/i }).click();
+    await expect(page.locator('label', { hasText: 'Full Name' })).toBeVisible();
+  });
 });
 
